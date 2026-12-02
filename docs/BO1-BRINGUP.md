@@ -162,7 +162,27 @@ a level's start with `AddTestClient` when `xblive_basictraining` is set:
 
 **Verified** on the Thor, split screen on Array: Team Deathmatch with 11
 (6 v 6, 106.9 frames a second over 120 s), free-for-all with 11 (12 players,
-107.9 over 180 s), 3 from the in-game menu (2 v 2). System Link not run.
+107.9 over 180 s), 3 from the in-game menu (2 v 2).
+
+### Game modes with bots
+
+- With `xblive_basictraining` set, a lobby's Change Game Mode lists Team
+  Deathmatch and Free-for-all alone. So it stays off while a lobby's
+  settings are applied (`82403D30`) and is set only as the server starts
+  (`822536E8`, `8236E868`): every lobby mode keeps its bots (Domination,
+  Search and Destroy, Headquarters, Capture the Flag...).
+- The wager modes (Gun Game `gun`, One in the Chamber `oic`, Sharpshooter
+  `shrp`, Sticks and Stones `hlnd`) are not in the local lobbies' lists, but
+  their scripts are in every match's zone. `MW2_BO1_MODE` (the launcher's
+  "Game mode" in the Bots window) or `bo1mode <name|off>` (the in-game
+  menu's "Game mode") writes `g_gametype` as the server starts, in place of
+  the lobby's mode. Bots in them are all opponents, as in free-for-all.
+
+**Verified** on the Thor: System Link Domination with 7 bots (4 v 4); Gun
+Game on Nuketown with 7 bots (8 players climbing the tiers, 120 frames a
+second); Sticks and Stones on Firing Range with 7 bots (crossbows,
+hatchets). One in the Chamber, Sharpshooter and System Link between two
+devices not run.
 
 ## State (AYN Thor, Snapdragon 8 Gen 2, Android 13, 120 Hz; 2 December 2026)
 

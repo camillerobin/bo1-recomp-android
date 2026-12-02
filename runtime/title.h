@@ -316,6 +316,8 @@
 #define T_BO1_Dvar_SetBool      823E3AD8   // (dvar, value)
 #define T_BO1_Dvar_GetString    823E1FE0   // (name): the value as text
 #define T_DATA_BO1_GametypeName 0x8201C3F8u   // "g_gametype"
+#define T_BO1_Dvar_SetString    823E3B00   // (dvar, text)
+#define T_DATA_BO1_Gametype     0x82FCA73Cu   // g_gametype's pointer (registered by sub_822DA340)
 // The dvars' pointers, stored by their registration (sub_824E9848):
 // bot_friends and bot_enemies are ints of 1 to 11, bot_difficulty an enum of
 // easy, normal, hard and fu; xblive_basictraining a bool.

@@ -48,5 +48,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/bots_against_players" />
+
+        <!-- Black Ops: a wager mode in place of the lobby's (MW2_BO1_MODE). -->
+        <TextView
+            android:id="@+id/bot_mode_label"
+            style="@style/SettingLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <SeekBar
+            android:id="@+id/bot_mode"
+            style="@style/SettingSeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

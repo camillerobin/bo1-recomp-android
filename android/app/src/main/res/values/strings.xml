@@ -456,6 +456,16 @@
     <string name="menu_gamepad">Physical controllers</string>
     <string name="menu_bots">Bots in my matches</string>
     <string name="menu_bots_none">None</string>
+    <!-- Black Ops: a wager mode the local lobbies do not list, played in the next match this device hosts instead of the lobby's (runtime/bo1_bots.cpp). -->
+    <string name="menu_game_mode">Game mode</string>
+    <string name="game_mode_label">Game mode: %1$s</string>
+    <string-array name="bo1_game_modes">
+        <item>The lobby\'s</item>
+        <item>Gun Game</item>
+        <item>One in the Chamber</item>
+        <item>Sharpshooter</item>
+        <item>Sticks and Stones</item>
+    </string-array>
     <string name="menu_resolution">Resolution scale</string>
     <string name="menu_percent">%1$d%%</string>
     <string name="menu_sharpening">Sharpening</string>

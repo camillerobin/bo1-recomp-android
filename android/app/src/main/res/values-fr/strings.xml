@@ -34,6 +34,15 @@
     <string name="entry_bots_off">BOTS · DÉSACTIVÉS</string>
     <string name="entry_bots">BOTS · %1$d · %2$s</string>
     <string name="bots_title">Bots</string>
+    <string name="menu_game_mode">Mode de partie</string>
+    <string name="game_mode_label">Mode de partie : %1$s</string>
+    <string-array name="bo1_game_modes">
+        <item>Celui du salon</item>
+        <item>Jeu d\'armes</item>
+        <item>Un dans le chargeur</item>
+        <item>Tireur d\'élite</item>
+        <item>Bâtons et pierres</item>
+    </string-array>
     <string name="bots_detail">Des joueurs contrôlés par l\'ordinateur pour le multijoueur. Ils rejoignent les parties hébergées par cet appareil : System Link, Créer une partie ou partie privée. Ils ne font rien dans une partie hébergée par quelqu\'un d\'autre. Choisissez ici leur nombre et leur niveau, puis lancez le multijoueur.</string>
     <string name="bots_more">Plus dans les paramètres</string>
     <string name="status_update_needed">Le jeu a besoin de sa mise à jour et du Compatibility Pack pour pouvoir être lancé : ajoutez-les avec Ajouter des DLC.</string>

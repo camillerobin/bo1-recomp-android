@@ -1104,6 +1104,24 @@ class MainActivity : AppCompatActivity() {
         count.setOnSeekBarChangeListener(changed)
         skill.setOnSeekBarChangeListener(changed)
         against.setOnCheckedChangeListener { _, on -> prefs.botsAgainstPlayers = on }
+        if (Title.isBo1) {
+            val modeLabel: TextView = view.findViewById(R.id.bot_mode_label)
+            val mode: android.widget.SeekBar = view.findViewById(R.id.bot_mode)
+            val modes = resources.getStringArray(R.array.bo1_game_modes)
+            modeLabel.visibility = android.view.View.VISIBLE
+            mode.visibility = android.view.View.VISIBLE
+            mode.max = modes.size - 1
+            mode.progress = prefs.bo1Mode
+            modeLabel.text = getString(R.string.game_mode_label, modes[mode.progress])
+            mode.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: android.widget.SeekBar, value: Int, fromUser: Boolean) {
+                    modeLabel.text = getString(R.string.game_mode_label, modes[value])
+                    if (fromUser) prefs.bo1Mode = value
+                }
+                override fun onStartTrackingTouch(bar: android.widget.SeekBar) = Unit
+                override fun onStopTrackingTouch(bar: android.widget.SeekBar) = Unit
+            })
+        }
 
         AlertDialog.Builder(this)
             .setTitle(R.string.bots_title)

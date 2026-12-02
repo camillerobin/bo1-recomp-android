@@ -882,6 +882,15 @@ class Prefs(context: Context) {
         get() = store.getInt(KEY_BOT_SKILL, 1).coerceIn(0, 3)
         set(value) = store.edit().putInt(KEY_BOT_SKILL, value.coerceIn(0, 3)).apply()
 
+    /**
+     * Black Ops: a wager mode played in the next match this device hosts in
+     * place of the lobby's, 0 for the lobby's own, then Gun Game, One in the
+     * Chamber, Sharpshooter, Sticks and Stones (MW2_BO1_MODE).
+     */
+    var bo1Mode: Int
+        get() = store.getInt(KEY_BO1_MODE, 0).coerceIn(0, BO1_MODES.size - 1)
+        set(value) = store.edit().putInt(KEY_BO1_MODE, value.coerceIn(0, BO1_MODES.size - 1)).apply()
+
     var botsAgainstPlayers: Boolean
         get() = store.getBoolean(KEY_BOTS_AGAINST_PLAYERS, false)
         set(value) = store.edit().putBoolean(KEY_BOTS_AGAINST_PLAYERS, value).apply()
@@ -1129,6 +1138,9 @@ class Prefs(context: Context) {
         private const val KEY_BOT_COUNT = "botCount"
         private const val KEY_BOT_SKILL = "botSkill"
         private const val KEY_BOTS_AGAINST_PLAYERS = "botsAgainstPlayers"
+        private const val KEY_BO1_MODE = "bo1Mode"
+        /** The runtime's names of [bo1Mode]'s choices (runtime/bo1_bots.cpp, g_gametype). */
+        val BO1_MODES = listOf("", "gun", "oic", "shrp", "hlnd")
         private const val KEY_MAP_VOTE = "mapVote"
         /**
          * A server has 18 slots and the host keeps one. Advanced Warfare's

@@ -1389,6 +1389,7 @@ class GameActivity : AppCompatActivity(), NativeListener {
             NativeBridge.nativeSetOption("MW2_BOTS", if (prefs.botCount > 0) prefs.botCount.toString() else "")
             NativeBridge.nativeSetOption("MW2_BOT_SKILL", prefs.botSkill.toString())
             NativeBridge.nativeSetOption("MW2_BOT_TEAMS", if (prefs.botsAgainstPlayers) "against" else "")
+            if (Title.isBo1) NativeBridge.nativeSetOption("MW2_BO1_MODE", Prefs.BO1_MODES[prefs.bo1Mode])
         }
         // Everything unlocked, every title (docs/unlocks.md).
         UnlockSwitch.forRun(prefs.unlockEverything).forEach { (name, value) -> NativeBridge.nativeSetOption(name, value) }
@@ -1591,6 +1592,13 @@ class GameActivity : AppCompatActivity(), NativeListener {
         if (hasBots) {
             val counts = List(Prefs.MAX_BOTS + 1) { if (it == 0) getString(R.string.menu_bots_none) else it.toString() }
             rows.add(GameMenu.Choice(getString(R.string.menu_bots), counts, prefs.botCount.coerceIn(0, Prefs.MAX_BOTS)) { setBotCount(it) })
+            if (Title.isBo1) {
+                val modes = resources.getStringArray(R.array.bo1_game_modes).toList()
+                rows.add(GameMenu.Choice(getString(R.string.menu_game_mode), modes, prefs.bo1Mode) {
+                    prefs.bo1Mode = it
+                    NativeBridge.nativeRunConsoleCommand("bo1mode " + Prefs.BO1_MODES[it].ifEmpty { "off" })
+                })
+            }
         }
         rows.add(GameMenu.Entry(getString(R.string.share_performance)) { menu.close(); sharePerformance() })
         rows.add(GameMenu.Entry(getString(R.string.quit)) { menu.push(quitPage()) })
