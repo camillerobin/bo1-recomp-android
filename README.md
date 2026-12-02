@@ -52,7 +52,7 @@ What to expect, and the reports players sent: [Supported devices and what to exp
 No PC is needed. You need your own *Modern Warfare 2* disc as an `.iso` file,
 on the device (the Downloads folder is fine) or on its SD card.
 
-1. **Install the app** from [Releases](https://github.com/yassinsolim/mw2-recomp/releases/latest)
+1. **Install the app** from [Releases](https://github.com/camillerobin/bo1-recomp-android/releases/latest)
    and open it. It opens on **Set up the game**.
 2. **Pick your disc image.** An `.iso` in Downloads is usually found by
    itself: tap **USE THIS FILE**. Otherwise tap **CHOOSE THE .ISO FILE** and
@@ -81,7 +81,7 @@ the app downloads the tools again and Android asks you to install them.
 
 ## Official downloads
 
-- The only official APKs are on this project's [GitHub releases page](https://github.com/yassinsolim/mw2-recomp/releases).
+- The only official APKs are on this project's [GitHub releases page](https://github.com/camillerobin/bo1-recomp-android/releases).
 - APKs re-uploaded elsewhere (file hosts, Reddit, Discord mirrors) are not ours. They may be modified or out of date, so we can't help with problems they cause.
 - The game is never provided. Build it from your own disc image, dumped from a disc you own. We don't link to download sites, and we can't help with downloaded copies.
 - Reporting a problem: [open an issue](https://github.com/yassinsolim/mw2-recomp/issues/new/choose) and attach the log (LOG -> SHARE in the app).
