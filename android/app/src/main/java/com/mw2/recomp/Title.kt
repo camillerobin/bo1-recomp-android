@@ -126,7 +126,7 @@ enum class Title(val library: String, val executable: String) {
          * disc executables of both Modern Warfare games and of Call of Duty 4
          * have, Modern Warfare 2's title update 6 has not.
          */
-        val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3 && !isBo1
+        val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3
 
         /** Modern Warfare 2, either version of it. */
         val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isBo1

@@ -18,3 +18,9 @@ measure() {
   shot /tmp/measure_$1.png
   adb shell "grep -E 'performance:|this run is on' /sdcard/Android/data/com.bo1.recomp/files/game.log"
 }
+# pad <a|b|x|y|start|back|up|down|left|right|lb|rb>: a gamepad key event (when the touch controls are hidden).
+pad() { local k; case $1 in a) k=96;; b) k=97;; x) k=99;; y) k=100;; start) k=108;; back) k=109;; up) k=19;; down) k=20;; left) k=21;; right) k=22;; lb) k=102;; rb) k=103;; esac
+  adb shell input gamepad keyevent $k; }
+# live "<script line>": appended to the running game's MW2_INPUT_LIVE file ("0:down,0.4:a", or "!console command").
+LIVE=/sdcard/Android/data/com.bo1.recomp/files/live.txt
+live() { adb shell "echo '$1' >> $LIVE"; }

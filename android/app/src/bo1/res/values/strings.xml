@@ -7,4 +7,5 @@
     <string name="setup_command" translatable="false">setup\\setup.cmd -Game bo1</string>
     <string name="game_code_refused">The game code on this device does not match this version of the app: %1$s.\n\nBuild it again: on your PC, update the project folder (git pull) and run setup\\setup.cmd -Game bo1 -GameOnly with this device connected over USB. If you built it online: in your private repository, Actions, Build my game package, Run workflow. Your game files and saves are kept.</string>
     <string name="title_campaign">CAMPAIGN · ZOMBIES</string>
+    <string name="bots_detail">Computer players for multiplayer, up to 11: Black Ops\' own Combat Training bots. They join the matches this device hosts, split screen or System Link, in every game mode, the sides evened out with you unless all are against you. They do nothing in a match somebody else hosts. Choose how many and how good here, then start Multiplayer.</string>
 </resources>

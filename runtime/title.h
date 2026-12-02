@@ -307,6 +307,31 @@
 #define T_Image_FlushMoveQueue 826342C0   // the campaign's sub_825D0700, the same instructions
 #define T_DATA_ImageMoveQueue  0x8453CFA8u
 
+// Bots (bo1_bots.cpp): Combat Training's, made to come into every match.
+// The function that applies a lobby's settings to their dvars as its match
+// starts: Dvar_SetInt/SetBool of bot_friends, bot_enemies and bot_difficulty
+// (+628, +632, +636 of the settings) among some forty others.
+#define T_BO1_LobbyApply        82403D30
+#define T_BO1_Dvar_SetInt       823E3AE0   // (dvar, value)
+#define T_BO1_Dvar_SetBool      823E3AD8   // (dvar, value)
+#define T_BO1_Dvar_GetString    823E1FE0   // (name): the value as text
+#define T_DATA_BO1_GametypeName 0x8201C3F8u   // "g_gametype"
+// The dvars' pointers, stored by their registration (sub_824E9848):
+// bot_friends and bot_enemies are ints of 1 to 11, bot_difficulty an enum of
+// easy, normal, hard and fu; xblive_basictraining a bool.
+#define T_DATA_BO1_BotFriends   0x83F898E0u
+#define T_DATA_BO1_BotEnemies   0x83F89790u
+#define T_DATA_BO1_BotDifficulty 0x83F89C74u
+#define T_DATA_BO1_BasicTraining 0x83F89C94u
+// basicTrainingFatal (registered by sub_824E6070, a bool, on by default).
+#define T_DATA_BO1_BasicTrainingFatal 0x83E5CEF4u
+// Split screen's room for bots: sv_maxclients is the local players and
+// splitscreen_botCount (sub_822536E8), and the clients are allocated by the
+// same count (sub_8236E868). The dvar is registered with 0 to 4.
+#define T_BO1_SetMaxClients     822536E8
+#define T_BO1_AllocClients      8236E868
+#define T_DATA_BO1_SplitscreenBotCount 0x8297E824u
+
 #define T_DATA_TimeStampBundlePtr 0x820007D4u   // the KeTimeStampBundle import record
 #define T_DATA_DebugMonitorPtr    0x820009A0u   // the KeDebugMonitorData import record
 #define T_DATA_ModuleHandlePtr    0x820007B8u   // the XexExecutableModuleHandle import record

@@ -3,4 +3,5 @@
 <resources>
     <string name="game_code_refused">Le code du jeu sur cet appareil ne correspond pas à cette version de l\'application : %1$s.\n\nCompilez-le à nouveau : sur votre PC, mettez à jour le dossier du projet (git pull) et lancez setup\\setup.cmd -Game bo1 -GameOnly avec cet appareil branché en USB. Si vous l\'avez compilé en ligne : dans votre dépôt privé, Actions, Build my game package, Run workflow. Vos fichiers de jeu et vos sauvegardes sont conservés.</string>
     <string name="title_campaign">CAMPAGNE · ZOMBIES</string>
+    <string name="bots_detail">Des joueurs contrôlés par l\'ordinateur pour le multijoueur, jusqu\'à 11 : les bots de l\'Entraînement au combat de Black Ops. Ils rejoignent les parties hébergées par cet appareil, en écran partagé ou en System Link, dans tous les modes de jeu, les équipes équilibrées avec vous sauf s\'ils sont tous contre vous. Ils ne font rien dans une partie hébergée par quelqu\'un d\'autre. Choisissez ici leur nombre et leur niveau, puis lancez le multijoueur.</string>
 </resources>

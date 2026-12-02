@@ -122,6 +122,48 @@ refused the phone's build ("generated-code differs"). `tools/bo1/build_android.s
 builds the recompiler with `-DXENON_RECOMP_USE_ALIAS`; the trees are then the
 same to the byte, and so are the recorded statements.
 
+## Create a Class: empty custom classes (multiplayer)
+
+A new profile's custom classes showed one leftover primary and "Select
+Equipment" in every other slot; a weapon appeared once the player picked it.
+Not a drawing fault: Reset To Default drew every icon. The multiplayer keeps
+its stats, the classes among them, in the profile's title blobs, and a profile
+without them got stats whose classes were empty. The title's `resetStats`
+fills all five with their default loadouts. `bo1_stats.cpp` sends it once for
+each profile file, 12 s after the profile is read, and leaves
+`profile.bin.classes` beside it; the title answers with its notice "Your
+online stats have been reset", once. **Verified** on a new profile: Custom 2
+Olympia, M1911, Frag, Willy Pete, Lightweight, Hardened, Tactical Mask.
+
+## Bots (multiplayer, `bo1_bots.cpp`)
+
+Black Ops' own Combat Training bots, in every match this copy hosts: the
+script (`maps\mp\bots\_bot.gsc`, resident; its text was read out of guest
+memory, where the fastfiles leave the scripts zlib-compressed) spawns them at
+a level's start with `AddTestClient` when `xblive_basictraining` is set:
+`bot_enemies` enemies and `bot_friends` less the party friends, at
+`bot_difficulty` (easy, normal, hard, fu). The engine thinks for them
+(`SV_BotThink`, `sv_bot*`), on the maps' navigation.
+
+- The lobby's settings are applied to those dvars as a match starts
+  (`82403D30`); after it, and as the server makes room for its clients
+  (`822536E8`, `8236E868`), the runtime writes them from `MW2_BOTS`,
+  `MW2_BOT_SKILL` and `MW2_BOT_TEAMS` (the launcher's Bots entry, up to 11)
+  with the title's `Dvar_SetInt`/`SetBool`. Teams are evened with the player
+  (11: 6 against 5 and the player), all against the player with
+  `MW2_BOT_TEAMS=against`, all opponents in free-for-all (`g_gametype dm`).
+- `basicTrainingFatal` is cleared: on, Combat Training's check of which
+  stats a match uses ended the match ("Online Ranked Stats used during a
+  Basic Training game").
+- Split screen allocates and counts its clients by `splitscreen_botCount`,
+  registered with a maximum of 4: its value is written in place first.
+- The in-game menu's "Bots in my matches" sends `bots <n>`, answered by
+  `bots::ConsoleLine` here; the next match has them.
+
+**Verified** on the Thor, split screen on Array: Team Deathmatch with 11
+(6 v 6, 106.9 frames a second over 120 s), free-for-all with 11 (12 players,
+107.9 over 180 s), 3 from the in-game menu (2 v 2). System Link not run.
+
 ## State (AYN Thor, Snapdragon 8 Gen 2, Android 13, 120 Hz; 2 December 2026)
 
 App `com.bo1.recomp` (debug), `MW2_REPORT=1`, the player walking and firing.

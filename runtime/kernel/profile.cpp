@@ -22,6 +22,7 @@
 #include "../log.h"
 #include "../signin.h"
 #include "../first_run_safe_area.h"
+#include "../bo1_stats.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -231,6 +232,7 @@ PPC_FUNC(__imp__XamUserReadProfileSettings)
     // Nothing of the title's in the first controller's profile: a first run,
     // whose safe-area screen starts at the whole screen.
     if (userIndex == 0 && profile && settings.empty()) safe_area::FreshProfile();
+    if (userIndex == 0 && profile) bo1_stats::ProfileRead(profile->file);
 
     // A blob does not fit in the entry, so it goes after the entries and the
     // entry points at it -- which means the size the caller needs depends on

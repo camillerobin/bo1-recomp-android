@@ -185,7 +185,7 @@ GUEST_HOOK(T_Com_PrintWarning)
 // queue for the console. MW2_TRACE_CBUF shows the commands a menu runs, so a
 // flow the player clicks through can be typed instead. A title with bots has
 // console lines of the runtime's own, and console.cpp's hook traces there.
-#ifndef T_SV_BotUserMoves
+#if !defined(T_SV_BotUserMoves) && !defined(T_BO1_LobbyApply)
 GUEST_HOOK(T_Cbuf_AddText)
 {
     static const bool traced = diag::Flag("MW2_TRACE_CBUF");
