@@ -1,0 +1,46 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Call of Duty: Modern Warfare 2",
+  "wikidata": "Q486351",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "original": {
+    "region": "USA/Europe",
+    "revision": "1.0.557 (executable version 10)",
+    "serial": "41560817"
+  },
+  "project": "MW2 Recompiled",
+  "status": "released",
+  "targets": [
+    "Android",
+    "Windows"
+  ],
+  "toolchain": "XenonRecomp",
+  "approach": "Static recompilation of the Xbox 360 executables with XenonRecomp, built on the player's own device from their own disc, with a small runtime standing in for the console (Vulkan graphics, audio, controllers)",
+  "maintainers": [
+    {
+      "name": "yassinsolim",
+      "link": "https://github.com/yassinsolim"
+    }
+  ],
+  "links": [
+    {
+      "label": "Discord",
+      "url": "https://yassin.app/discord"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/yassinsolim/mw2-recomp/releases"
+    }
+  ],
+  "help": [
+    "Testing on Mali, Xclipse and PowerVR GPUs (Mali-G57 and newer untested)",
+    "Testing Special Ops on more devices (The Pit only run on the Flip 2)",
+    "Title update 6 (not in the app)"
+  ],
+  "notes": "Campaign, Special Ops and multiplayer (System Link, Find Match through the project's own server, bots) run on the AYN Thor and Retroid Pocket Flip 2 at 119 and 60 FPS. Only the disc's own version is accepted. The Windows build is made with setup\\setup.cmd from your own disc image. Unofficial fan project, no game data in the repository.",
+  "x-executable-sha256": {
+    "default.xex": "990e640d3a92544f9d585e71faf1ab65082d37ec6f5865b2599335fa123bf6ff",
+    "default_mp.xex": "aacc47aff3221f3bd9129e80827fd3bcd74aa43bf74bb5c5ddbd0597c0d5fcde"
+  }
+}
