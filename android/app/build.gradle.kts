@@ -665,7 +665,7 @@ tasks.configureEach {
     // Every task that reads the MW2 flavours' assets: merging them, and in a
     // release build lint's model and analysis, which read the source folders
     // (the v0.1.0 release jobs of the MW2 repo failed on each undeclared one).
-    val forMw2 = listOf("Campaign", "Multiplayer", "Mw2", "Cod4", "Aw", "Bo3").any { name.contains(it) }
+    val forMw2 = listOf("Campaign", "Multiplayer", "Mw2", "Cod4", "Aw", "Bo3", "Bo1").any { name.contains(it) }
     if (forMw2 && (name.contains("Assets") || name.contains("lint", ignoreCase = true))) dependsOn(bundledDriverAssets)
 }
 
@@ -676,7 +676,7 @@ val driverCatalog = tasks.register<Sync>("driverCatalogAssets") {
     into(File(driverCatalogAssets, "drivers"))
 }
 tasks.configureEach {
-    val forAnApp = listOf("Campaign", "Multiplayer", "Mw3", "Mw2", "Cod4", "Aw", "Bo3").any { name.contains(it) }
+    val forAnApp = listOf("Campaign", "Multiplayer", "Mw3", "Mw2", "Cod4", "Aw", "Bo3", "Bo1").any { name.contains(it) }
     if (forAnApp && (name.contains("Assets") || name.contains("lint", ignoreCase = true))) dependsOn(driverCatalog)
 }
 
