@@ -90,9 +90,17 @@ enum class Title(val library: String, val executable: String) {
          */
         val isBo3: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.bo3.")
 
+        /**
+         * com.bo1.recomp*, Call of Duty: Black Ops, which goes Call of Duty
+         * 4's way: the disc's version alone, its campaign (with the zombies)
+         * and its multiplayer (docs/BO1-BRINGUP.md).
+         */
+        val isBo1: Boolean = BuildConfig.APPLICATION_ID.startsWith("com.bo1.")
+
         /** The title's number, which a disc's executables carry: what tells this game's disc from another's (DiscImage.kind). */
         val titleId: Long = when {
             isBo3 -> 0x4156091DL
+            isBo1 -> 0x41560855L
             isAw -> 0x41560914L
             isCod4 -> 0x415607E6L
             isMw3 -> 0x415608CBL
@@ -118,10 +126,10 @@ enum class Title(val library: String, val executable: String) {
          * disc executables of both Modern Warfare games and of Call of Duty 4
          * have, Modern Warfare 2's title update 6 has not.
          */
-        val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3
+        val hasBots: Boolean = MULTIPLAYER.carried && BuildConfig.MW2_TU == "tu0" && !isBo3 && !isBo1
 
         /** Modern Warfare 2, either version of it. */
-        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3
+        val isMw2: Boolean = !isMw3 && !isCod4 && !isAw && !isBo3 && !isBo1
 
         /**
          * The apps whose campaign executable has co-operative modes that go

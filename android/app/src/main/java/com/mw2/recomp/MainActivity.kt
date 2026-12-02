@@ -165,7 +165,7 @@ class MainActivity : AppCompatActivity() {
             discVersion = when {
                 // The disc's executables as the player's title update 5 makes them (TitleUpdate.required).
                 Title.isBo3 -> "TITLE UPDATE 5"
-                Title.isMw3 || Title.isCod4 || Title.isAw -> "DISC VERSION"
+                Title.isMw3 || Title.isCod4 || Title.isAw || Title.isBo1 -> "DISC VERSION"
                 isTu6() -> "TITLE UPDATE 6"
                 else -> "DISC VERSION 1.0.557"
             }
@@ -1216,6 +1216,7 @@ class MainActivity : AppCompatActivity() {
                         Title.isMw3 -> "mw3"
                         Title.isBo3 -> "bo3-recomp"
                         Title.isCod4 -> "cod4-recomp"
+                        Title.isBo1 -> "bo1-recomp"
                         Title.isAw -> "aw-recomp"
                         Title.both -> "mw2-recomp"
                         isMp() -> "multiplayer"

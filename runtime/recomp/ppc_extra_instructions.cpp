@@ -40,7 +40,7 @@ void PpcVctuxsInPlace(PPCVRegister& d)
     simde_mm_store_si128((simde__m128i*)d.u32, simde_mm_vctuxs(simde_mm_load_ps(d.f32)));
 }
 
-#elif defined(AW_TITLE) || defined(BO3_TITLE)
+#elif defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
 // Advanced Warfare, and Black Ops III with six more (at the end): twelve instructions, most of them integer AltiVec
 // (config/AW.toml lists how many of each; tools/extra_instructions.py wrote
 // the hooks). A vector register holds its sixteen bytes in reverse, as the

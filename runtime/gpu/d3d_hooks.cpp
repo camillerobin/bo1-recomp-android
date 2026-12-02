@@ -30,7 +30,7 @@ namespace
     // so three frames pass in that time wherever in it they fall. A limit of
     // 45 let 136 a second through, which the display then paced: 119 on a
     // 120 Hz panel. The console never asks it for less than its blank's rate.
-#if defined(COD4_TITLE) || defined(T_DATA_VsyncDvar)
+#if defined(COD4_TITLE) || defined(BO1_TITLE) || defined(T_DATA_VsyncDvar)
     constexpr bool kTitleLimits = false;
 #else
     constexpr bool kTitleLimits = true;

@@ -160,3 +160,9 @@ android/toolchain/build/
 android/toolchain-probe/build/
 # The releases' notes are text and are sources (tools/release/release.py reads them).
 !docs/releases/*.txt
+/bo/
+/ppc_bo1/
+/ppc_bo1_mp/
+/config/bo1_switch_tables.toml
+/config/bo1mp_switch_tables.toml
+/.toolchain/

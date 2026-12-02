@@ -75,6 +75,15 @@ BO3 = dict(xex="bo3/tu5/default.xex", image="bo3/tu5/default.pe", ppc="ppc_bo3",
 BO3ZM = dict(xex="bo3/tu5/default_zm.xex", image="bo3/tu5/default_zm.pe", ppc="ppc_bo3_zm",
              toml="config/BO3ZM.toml", tables="config/bo3zm_switch_tables.toml", build="build-bo3zm",
              syms="config/bo3zm_symbols.txt")
+# Call of Duty: Black Ops (CoD.exe, Treyarch's T5 engine), the USA/Europe
+# disc's executables: default.xex is the campaign and the zombies,
+# default_mp.xex the multiplayer (docs/BO1-BRINGUP.md).
+BO1 = dict(xex="bo/tu0/default.xex", image="bo/tu0/default.pe", ppc="ppc_bo1",
+           toml="config/BO1.toml", tables="config/bo1_switch_tables.toml", build="build-bo1",
+           syms="config/bo1_symbols.txt")
+BO1MP = dict(xex="bo/tu0/default_mp.xex", image="bo/tu0/default_mp.pe", ppc="ppc_bo1_mp",
+             toml="config/BO1MP.toml", tables="config/bo1mp_switch_tables.toml", build="build-bo1mp",
+             syms="config/bo1mp_symbols.txt")
 VERSIONS = ("tu6", "tu0")
 VERSION = os.environ.get("MW2_VERSION", "tu6")
 if VERSION not in VERSIONS:
@@ -98,6 +107,8 @@ TITLES["awmp"] = AWMP
 TITLES["awmp17"] = AWMP17
 TITLES["bo3"] = BO3
 TITLES["bo3zm"] = BO3ZM
+TITLES["bo1"] = BO1
+TITLES["bo1mp"] = BO1MP
 
 NAME = os.environ.get("MW2_TITLE", "sp")
 if NAME not in TITLES:

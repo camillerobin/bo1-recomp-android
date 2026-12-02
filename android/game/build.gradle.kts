@@ -25,7 +25,7 @@ val gameLibraries = (findProperty("gameLibraries") as String?)?.let { file(it) }
 val game = (findProperty("game") as String?) ?: "mw3"
 val gameNames = mapOf(
     "mw3" to "Modern Warfare 3", "mw2" to "Modern Warfare 2", "cod4" to "Modern Warfare (Call of Duty 4)",
-    "aw" to "Advanced Warfare", "bo3" to "Black Ops III",
+    "aw" to "Advanced Warfare", "bo3" to "Black Ops III", "bo1" to "Black Ops",
 )
 if (game !in gameNames) throw GradleException("-Pgame must be one of ${gameNames.keys.joinToString()}, not '$game'")
 val appSuffix = (findProperty("appSuffix") as String?).orEmpty()

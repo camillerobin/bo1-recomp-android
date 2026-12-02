@@ -582,7 +582,7 @@ namespace
         };
 #endif
 
-#if defined(AW_TITLE) || defined(BO3_TITLE)
+#if defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
         // The root of a content package, opened as a folder to list it:
         // Advanced Warfare reads what an installed package holds that way
         // (docs/AW-BRINGUP.md). For this title only: the earlier ones were

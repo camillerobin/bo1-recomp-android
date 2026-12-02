@@ -286,6 +286,76 @@
 #define T_DATA_AimAssistState     0x82928BA0u
 #define T_AIMASSIST_FOV_SCALE     T_AIM_TURN_RATE_SCALE
 
+// Call of Duty: Black Ops (CoD.exe, Treyarch's T5 engine, an IW3 descendant),
+// the USA/Europe disc's two executables: default.xex is the campaign and the
+// zombies, default_mp.xex the multiplayer (ppc_bo1/, ppc_bo1_mp/;
+// docs/BO1-BRINGUP.md). Built on the same terms as Call of Duty 4: BO1_TITLE
+// (and BO1_TITLE_MP) beside MW3_TITLE. Its D3D9 is XDK 11626, with MW2's
+// device layout but for the present interval; Bink is linked in.
+#elif defined(BO1_TITLE) && defined(BO1_TITLE_MP)
+
+#define MW2_TITLE_NAME  "BO1 multiplayer"
+#define T_ENTRY_POINT   0x82536390u         // the XEX header's ENTRY_POINT
+
+// Each found as the campaign's below, by the same instructions.
+#define T_Com_Error            8234B680
+#define T_Cbuf_AddText         823481C0
+#define T_D3D_Present          82145CC8   // the one caller of VdSwap
+#define T_D3D_ArenaWait        82135BA8   // the wait's record built inline
+#define T_DEV_PresentInterval  13808u
+#define T_DEV_ProgressBlock    10896u
+
+#define T_DATA_TimeStampBundlePtr 0x820007D4u   // the KeTimeStampBundle import record
+#define T_DATA_DebugMonitorPtr    0x820009A0u   // the KeDebugMonitorData import record
+#define T_DATA_ModuleHandlePtr    0x820007B8u   // the XexExecutableModuleHandle import record
+
+#define T_DATA_DeviceTable        0u
+#define T_DATA_ClientStates       0u
+#define T_CLIENT_STRIDE           0u
+#define T_CLIENT_VALID            0u
+#define T_CLIENT_ORIGIN           0u
+#define T_CLIENT_ANGLES           0u
+
+#elif defined(BO1_TITLE)
+
+#define MW2_TITLE_NAME  "BO1 campaign"
+#define T_ENTRY_POINT   0x824DBDB8u          // the XEX header's ENTRY_POINT
+
+// the engine
+// The function with the most callers (644) of the three that leave by
+// longjmp, (code, format, ...) as IW3's: its callers load 1 and a format.
+#define T_Com_Error            82332180
+// (localClientNum, text): the "p<digit> " prefix parse (112, 80, 48..52, 32)
+// of the other titles' Cbuf_AddText; 101 callers.
+#define T_Cbuf_AddText         8232EA30
+
+// the D3D9 library (XDK 11626)
+// The one caller of VdSwap.
+#define T_D3D_Present          824B4F60
+// (device, position, sequence): the first load is [device+10896], the
+// block's position at +4 is tested against the one asked for, and the wait
+// is between the same two calls as MW2's (sub_824B3E40, sub_824B3F38).
+#define T_D3D_ArenaWait        824A5938
+// The flip packet writer (sub_824B4B30) reads 10900, the present interval
+// (0 or 1 for one blank, 2 for two, 4 for three), 12028, 10900 and 10941, in
+// MW2's order (10900, 13596, 11844, 10900, 10941).
+#define T_DEV_PresentInterval  13808u
+#define T_DEV_ProgressBlock    10896u
+
+// the kernel's data imports: the image's own import records, found by their
+// (library, ordinal) words 0x000100AD, 0x00010059 and 0x00010193, each present once
+#define T_DATA_TimeStampBundlePtr 0x820007C4u   // the KeTimeStampBundle import record
+#define T_DATA_DebugMonitorPtr    0x8200099Cu   // the KeDebugMonitorData import record
+#define T_DATA_ModuleHandlePtr    0x820007A8u   // the XexExecutableModuleHandle import record
+
+// Not derived for this title: the code that reads each of these checks for zero.
+#define T_DATA_DeviceTable        0u
+#define T_DATA_ClientStates       0u
+#define T_CLIENT_STRIDE           0u
+#define T_CLIENT_VALID            0u
+#define T_CLIENT_ORIGIN           0u
+#define T_CLIENT_ANGLES           0u
+
 // Call of Duty: Black Ops III (cod_xenon_mp_Final.pe and cod_xenon_zm_Final.pe,
 // Treyarch's engine as built for this console, which has the multiplayer and
 // the zombies and no campaign; ppc_bo3/ and ppc_bo3_zm/; docs/BO3-BRINGUP.md)
@@ -2729,7 +2799,11 @@
 // service tells copies apart by; and the four letters that mark what this
 // build's copies send each other, so another title's copies on the same
 // network or relay are not heard.
-#if defined(BO3_TITLE)
+#if defined(BO1_TITLE)
+#define T_TITLE_ID             0x41560855u
+#define T_NET_TAG              "BO1"
+#define T_NET_NAME             "bo1recomp"
+#elif defined(BO3_TITLE)
 #define T_TITLE_ID             0x4156091Du
 #define T_NET_TAG              "BO3"
 #define T_NET_NAME             "bo3recomp"

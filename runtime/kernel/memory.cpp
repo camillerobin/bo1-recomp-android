@@ -129,7 +129,7 @@ PPC_FUNC(__imp__NtAllocateVirtualMemory)
     // in any of them (docs/BO3-BRINGUP.md).
     // So this is the kernel's answer made the console's, not a way round the
     // title. The other titles keep the 4 KB they were tested with.
-#ifdef BO3_TITLE
+#if defined(BO3_TITLE) || defined(BO1_TITLE)
     constexpr uint32_t kGranularity = 0x10000;
 #else
     constexpr uint32_t kGranularity = 0x1000;
@@ -205,7 +205,7 @@ PPC_FUNC(__imp__MmFreePhysicalMemory)
 }
 
 // MmGetPhysicalAddress is in video.cpp, next to the Vd* calls that consume it.
-#ifdef COD4_TITLE
+#if defined(COD4_TITLE) || defined(BO1_TITLE)
 // Call of Duty 4's physical memory pool (PMem_Alloc, sub_82188600) asks what
 // the page it is about to hand out is protected as, and where the answer is
 // not the kind it was asked for (read-write, or write-combined for what the

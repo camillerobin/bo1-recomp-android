@@ -1,0 +1,129 @@
+# Call of Duty: Black Ops, the campaign and the zombies (CoD.exe, Treyarch's T5 engine), the USA/Europe
+# disc's executable (version 3, XDK 11626). The register helpers were found by
+# their instruction patterns (tools/bo1/find_helpers.py), each matched once;
+# setjmp and longjmp by the jmp_buf they fill and read (docs/BO1-BRINGUP.md).
+# Executable SHA-256: 6027bd4fa4edc750fc60f544ef51feca766290f8a2785e91ebdda6368f281851
+
+[main]
+file_path = "../bo/tu0/default.xex"
+out_directory_path = "../ppc_bo1"
+switch_table_file_path = "bo1_switch_tables.toml"
+
+skip_lr = false
+skip_msr = false
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+cr_as_local = true
+non_argument_as_local = true
+non_volatile_as_local = true
+
+# The exception handlers' two words in front of the functions that have one
+# (the handler and its scope table), data and not code (as Black Ops III's).
+invalid_instructions = [
+    { data = 0x825FE7E0, size = 8 },
+    { data = 0x82611FE0, size = 8 },
+]
+
+# The C runtime's register save/restore helpers.
+restgprlr_14_address = 0x825F8450
+savegprlr_14_address = 0x825F8400
+restfpr_14_address   = 0x825F84FC
+savefpr_14_address   = 0x825F84B0
+restvmx_14_address   = 0x825FA978
+savevmx_14_address   = 0x825FA6E0
+restvmx_64_address   = 0x825FAA0C
+savevmx_64_address   = 0x825FA774
+
+# The C runtime's setjmp and longjmp (Com_Error leaves an error by longjmp).
+setjmp_address  = 0x825FB3A0
+longjmp_address = 0x825FB7A0
+
+functions = [
+    { address = 0x8212BFB8, size = 0xA8 },
+    { address = 0x8215D8B0, size = 0xE0 },
+    { address = 0x8218DA20, size = 0x68 },
+    { address = 0x821ADDF0, size = 0x108 },
+    { address = 0x821D61E0, size = 0x60 },
+    { address = 0x821F4FF0, size = 0x180 },
+    { address = 0x821F5170, size = 0x174 },
+    { address = 0x821F52E8, size = 0xA8 },
+    { address = 0x821F5390, size = 0x7C },
+    { address = 0x821F5410, size = 0x4F4 },
+    { address = 0x822DE328, size = 0x170 },
+    { address = 0x822DE498, size = 0xE4 },
+    { address = 0x823571D0, size = 0xD4 },
+    { address = 0x82370350, size = 0xA0 },
+    { address = 0x823703F0, size = 0x88 },
+    { address = 0x82370478, size = 0xA8 },
+    { address = 0x82392788, size = 0x1D8 },
+    { address = 0x82392960, size = 0x1BC },
+    { address = 0x823A0E98, size = 0x98 },
+    { address = 0x823A0F58, size = 0xA8 },
+    { address = 0x823A1000, size = 0x8C },
+    { address = 0x823A1090, size = 0x8C },
+    { address = 0x823C41C0, size = 0x40C },
+    { address = 0x823DF6B8, size = 0xD8 },
+    { address = 0x82417118, size = 0x48 },
+    { address = 0x8246C678, size = 0x21C },
+    { address = 0x824F30F8, size = 0x270 },
+]
+
+# Instructions the pinned recompiler has no case for (it knows the forms the
+# earlier titles use and no others):
+# bdnzt (2), lvehx (4), vaddsws (2).
+# Each is replaced by a function of the runtime
+# (runtime/recomp/ppc_extra_instructions.cpp) and stepped over, which leaves
+# the recompiler, and with it the other titles' game-library statements, as it
+# is. The recompiler still reports each as unrecognised; nothing is emitted for
+# it. Written by tools/extra_instructions.py from that report.
+
+[[midasm_hook]]
+name = "PpcLvehx"
+address = 0x82505E00
+registers = ["v11", "r30"]
+jump_address = 0x82505E04
+
+[[midasm_hook]]
+name = "PpcLvehx"
+address = 0x82505FF8
+registers = ["v12", "r30"]
+jump_address = 0x82505FFC
+
+[[midasm_hook]]
+name = "PpcLvehx"
+address = 0x825062A8
+registers = ["v12", "r9"]
+jump_address = 0x825062AC
+
+[[midasm_hook]]
+name = "PpcLvehx"
+address = 0x82506418
+registers = ["v12", "r9"]
+jump_address = 0x8250641C
+
+[[midasm_hook]]
+name = "PpcBdnzt_eq"
+address = 0x825FDE70
+registers = ["ctr", "cr0"]
+jump_address_on_true = 0x825FDE64
+jump_address_on_false = 0x825FDE74
+
+[[midasm_hook]]
+name = "PpcBdnzt_eq"
+address = 0x825FDEBC
+registers = ["ctr", "cr0"]
+jump_address_on_true = 0x825FDEB0
+jump_address_on_false = 0x825FDEC0
+
+[[midasm_hook]]
+name = "PpcVaddsws"
+address = 0x826175AC
+registers = ["v3", "v5", "v8"]
+jump_address = 0x826175B0
+
+[[midasm_hook]]
+name = "PpcVaddsws"
+address = 0x826175B0
+registers = ["v2", "v4", "v6"]
+jump_address = 0x826175B4

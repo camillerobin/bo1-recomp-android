@@ -25,7 +25,7 @@
 // recompiled code dereferences a guest pointer directly, with nothing to hook.
 namespace guest
 {
-#if defined(COD4_TITLE_MP) || defined(AW_TITLE) || defined(BO3_TITLE)
+#if defined(COD4_TITLE_MP) || defined(AW_TITLE) || defined(BO3_TITLE) || defined(BO1_TITLE)
     // Call of Duty 4's multiplayer image ends at 0x853D0000 and its lookup
     // table 0x5AC988 after that. Advanced Warfare's images end at 0x84D90000
     // (the campaign) and 0x84CB0000 (the multiplayer), with tables of
