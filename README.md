@@ -15,13 +15,11 @@ AYN Thor (Snapdragon 8 Gen 2) with Turnip.
 Build on a Mac: `tools/bo1/build_android.sh "<your disc image>.iso" --install`,
 or let the app build the game code on the phone from the image.
 
-The rest of this file is the original MW2 Recompiled README.
+Based on the work provided by yassinsolim, who made Modern Warfare 1, 2, 3 and Advanced Warfare recompiled for Android. Thanks to him!
 
 ---
 
-# MW2 Recompiled: Modern Warfare 2 on Android
-
-A native Android port of *Call of Duty: Modern Warfare 2*, recompiled from
+A native Android port of *Call of Duty: Black Ops*, recompiled from
 **your own Xbox 360 disc**: the campaign, Special Ops and multiplayer in one
 app. It is not an emulator and nothing is streamed: the console's code is
 translated ahead of time by [XenonRecomp](https://github.com/hedge-dev/XenonRecomp)
