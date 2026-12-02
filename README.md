@@ -1,4 +1,23 @@
-[![Latest release](https://img.shields.io/github/v/release/yassinsolim/mw2-recomp?label=release)](https://github.com/yassinsolim/mw2-recomp/releases/latest) [![Downloads](https://img.shields.io/github/downloads/yassinsolim/mw2-recomp/total?label=downloads)](https://github.com/yassinsolim/mw2-recomp/releases) [![Join our Discord](https://img.shields.io/badge/Discord-join%20our%20server-5865F2?logo=discord&logoColor=white)](https://yassin.app/discord) **Help, news and requests: [join our Discord](https://yassin.app/discord).**
+# Black Ops Recompiled for Android
+
+*Call of Duty: Black Ops* (Xbox 360, USA/Europe disc) recompiled for Android:
+the campaign, Zombies and multiplayer (with bots in every mode, wager modes
+included). It is built on [MW2 Recompiled](https://github.com/yassinsolim/mw2-recomp)
+and keeps its app, runtime and tools; what Black Ops needed is in
+[docs/BO1-BRINGUP.md](docs/BO1-BRINGUP.md). Over 110 frames a second on an
+AYN Thor (Snapdragon 8 Gen 2) with Turnip.
+
+> **Unofficial fan project.** Not affiliated with or endorsed by Activision or
+> Microsoft. This repository contains no game data, no executables and no code
+> made from them: you bring your own disc image, and what is built from it
+> stays on your own devices.
+
+Build on a Mac: `tools/bo1/build_android.sh "<your disc image>.iso" --install`,
+or let the app build the game code on the phone from the image.
+
+The rest of this file is the original MW2 Recompiled README.
+
+---
 
 # MW2 Recompiled: Modern Warfare 2 on Android
 

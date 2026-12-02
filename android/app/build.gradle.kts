@@ -472,7 +472,7 @@ android {
             // takes the Black Ops icon (res/drawable of the bo1 flavour).
             versionCode = setting("MW2_VERSION_CODE")?.toIntOrNull() ?: 108
             // No release repository of its own yet: the update check finds none.
-            buildConfigField("String", "UPDATE_REPO", "\"yassinsolim/bo1-recomp\"")
+            buildConfigField("String", "UPDATE_REPO", "\"camillerobin/bo1-recomp-android\"")
             if (gameSplit) buildConfigField("String", "GAME_PACKAGE", "\"$bo1ApplicationId.game\"")
             manifestPlaceholders["gamePackage"] = "$bo1ApplicationId.game"
             buildConfigField("String", "LIBRARY_SP", "\"bo1\"")
