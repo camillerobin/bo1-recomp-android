@@ -468,6 +468,9 @@ android {
             dimension = "title"
             applicationId = bo1ApplicationId
             names("BO1", "CoD: Black Ops")
+            // Above the base's, so that a launcher that caches icons by version
+            // takes the Black Ops icon (res/drawable of the bo1 flavour).
+            versionCode = setting("MW2_VERSION_CODE")?.toIntOrNull() ?: 108
             // No release repository of its own yet: the update check finds none.
             buildConfigField("String", "UPDATE_REPO", "\"yassinsolim/bo1-recomp\"")
             if (gameSplit) buildConfigField("String", "GAME_PACKAGE", "\"$bo1ApplicationId.game\"")

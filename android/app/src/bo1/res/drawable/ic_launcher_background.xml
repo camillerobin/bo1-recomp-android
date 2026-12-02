@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Black Ops' icon: the artwork, inset a little so the whole figure and the
+     wordmark stay inside every launcher's mask (drawable-nodpi/bo1_icon_art.png). -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/bo1_icon_art"
+    android:gravity="fill" />
