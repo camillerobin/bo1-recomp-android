@@ -117,15 +117,21 @@ graphics are compiled; see [Tips](#tips) and [Troubleshooting](#troubleshooting)
 
 ## What you need
 
-- **Your own *Modern Warfare 2* disc as an `.iso`** (about 7.3 GB). Normal PC
+- **The app:** `bo1-recomp-android-1.0.0.apk` from the
+  [1.0.0 release](https://github.com/camillerobin/bo1-recomp-android/releases/tag/v1.0.0)
+  (always the newest on the [Releases page](https://github.com/camillerobin/bo1-recomp-android/releases/latest)).
+- **Your own *Call of Duty: Black Ops* disc as an `.iso`**, the USA/Europe
+  disc (`Call of Duty - Black Ops (USA, Europe).iso`, about 7.8 GB). Normal PC
   disc drives can't read Xbox 360 discs, so the dump has to come from a drive
-  that can. Only the disc's own version (1.0.557) is accepted; any other is
-  refused rather than built wrong.
+  that can. Only that disc's executables are accepted; any other is refused
+  rather than built wrong.
 - **An Android 10 or newer device with a Snapdragon 865 or better**, 8 GB of
-  RAM recommended. Tested: AYN Thor and Retroid Pocket Flip 2. Mali GPUs from
-  the G57 up are untested; Mali G52 and G76 (and older) are not supported.
+  RAM recommended. Tested: AYN Thor (Snapdragon 8 Gen 2), over 110 FPS with
+  the Turnip driver. Mali GPUs from the G57 up are untested; Mali G52 and G76
+  (and older) are not supported.
 - **About 8 GB free** for the disc image, on the device or an SD card, plus
-  about 1 GB while the game is built.
+  about 1 GB while the game is built on the phone (about 4 minutes on the
+  AYN Thor).
 - **Languages.** The app follows the phone's language: English, Spanish,
   Portuguese (Brazil), French, German, Italian, Russian, Polish, Turkish,
   Arabic, Simplified Chinese, Japanese, Korean and Indonesian. The game is in
