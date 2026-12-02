@@ -14,7 +14,7 @@ include(CTest)
 # For the checks that assert rather than report, so `ctest` is a yes or a no.
 # Everything registered runs without game files, a disc or a GPU.
 enable_testing()
-if(BUILD_TESTING)
+if(BUILD_TESTING AND EXISTS "${CMAKE_SOURCE_DIR}/tests")
     add_executable(xex-header-test tests/xex_header_test.cpp runtime/install/xex.cpp runtime/install/crypto.cpp)
     target_include_directories(xex-header-test PRIVATE "${CMAKE_SOURCE_DIR}")
     add_test(NAME xex-header-test COMMAND xex-header-test)
