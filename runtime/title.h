@@ -304,6 +304,8 @@
 #define T_D3D_ArenaWait        82135BA8   // the wait's record built inline
 #define T_DEV_PresentInterval  13808u
 #define T_DEV_ProgressBlock    10896u
+#define T_Image_FlushMoveQueue 826342C0   // the campaign's sub_825D0700, the same instructions
+#define T_DATA_ImageMoveQueue  0x8453CFA8u
 
 #define T_DATA_TimeStampBundlePtr 0x820007D4u   // the KeTimeStampBundle import record
 #define T_DATA_DebugMonitorPtr    0x820009A0u   // the KeDebugMonitorData import record
@@ -341,6 +343,16 @@
 // MW2's order (10900, 13596, 11844, 10900, 10941).
 #define T_DEV_PresentInterval  13808u
 #define T_DEV_ProgressBlock    10896u
+
+// The streamed images' moves (image_move.cpp): the pool queues {source,
+// destination, size} records in a ring of 2048 at +16 of the queue (write
+// index +24592, read index +24596), and this function, outside the D3D9
+// library, empties it with a memory-export draw a record (the one place
+// `lis r9,0x4B02` stands; 64 bytes a vertex, c0.x 0x40000000 | the
+// destination's physical address in dwords). Without it every texture
+// streamed in is drawn from whatever lay at its new place: noise.
+#define T_Image_FlushMoveQueue 825D0700
+#define T_DATA_ImageMoveQueue  0x83FCEF08u
 
 // the kernel's data imports: the image's own import records, found by their
 // (library, ordinal) words 0x000100AD, 0x00010059 and 0x00010193, each present once

@@ -99,11 +99,56 @@ found by its title id anywhere on the device (`DiscImage.search`), and the
 game code is built either on a PC/Mac (`tools/bo1/build_android.sh`) or on the
 device from the image (the `bo1` build kit, `GameBuild.kt`).
 
-## State
+## The streamed images' moves
+
+The first level drew every texture streamed in after the first as noise
+(coloured static on the characters and the walls, and on the menu room).
+Black Ops queues its moves: a ring of 2048 records {source, destination,
+size} at `83FCEF08` (`8453CFA8` in the multiplayer), write index at +24592,
+read index at +24596, and one function (`825D0700`, `826342C0`: the one place
+`lis r9,0x4B02` stands) empties it with a memory-export draw a record, 64
+bytes a vertex. `T_Image_FlushMoveQueue` (`image_move.cpp`) asks for every
+record still queued before the title's flush writes its draws, as
+`T_Image_FlushMove` does for the other titles' one move a call. **Verified**:
+the bar in Cuba, the menu room and Array whole.
+
+## Building on a Mac
+
+XenonRecomp writes each function's weak symbol as an alias except when it is
+itself built on Apple (`XenonRecomp/CMakeLists.txt`: Mach-O has no aliases),
+where it writes a wrapper. The code is for Android either way, and a tree
+made on a Mac differed from the one the phone's build kit makes: the app
+refused the phone's build ("generated-code differs"). `tools/bo1/build_android.sh`
+builds the recompiler with `-DXENON_RECOMP_USE_ALIAS`; the trees are then the
+same to the byte, and so are the recorded statements.
+
+## State (AYN Thor, Snapdragon 8 Gen 2, Android 13, 120 Hz; 2 December 2026)
+
+App `com.bo1.recomp` (debug), `MW2_REPORT=1`, the player walking and firing.
+"Performance" lines of the runtime's report; FPS held to 120.
+
+| | Driver | FPS (average) | slowest 2 s | slowest 1% | GPU ms |
+|---|---|---|---|---|---|
+| Cuba (campaign), bar fight, 120 s | Turnip v27 R2 (bundled) | 114.1 (60 s) | 84.4 | 39.2 | 4.9 |
+| Cuba, 120 s | Turnip T30 (Mr_Purple, imported) | 111.8 | 84.1 | 52.6 | 3.4 |
+| Kino der Toten (zombies), 181 s | Turnip T30 | 114.3 | 79.1 | 39.4 | 2.5 |
+| Array, Team Deathmatch (multiplayer), 120 s | Turnip T30 | 111.7 | 79.3 | 45.6 | 3.2 |
+| Cuba, game code built on the phone, 120 s | Turnip T30 | 110.6 | 81.9 | 49.9 | 3.1 |
+
+The frames wait for the processor, never for the graphics chip. The first
+visit to a level has no world frame for 8 to 47 s while it loads from the
+disc image and its shaders are compiled (the runtime's STALL lines, each
+over by itself).
 
 | | State |
 |---|---|
 | Both executables recompile with no error left | **verified** |
-| Both game libraries compile and link for arm64 (NDK 28.2) | **verified** |
-| The app (`bo1Tu0Debug`) and the game package build | see the log of the round |
-| Boot on the AYN Thor | **open** |
+| The app finds the disc image by its title id and plays from it | **verified** |
+| The game code built on the phone from the image (Create the game: 251 s, 239 files) | **verified** |
+| Logos, title screen, first-run settings, main menu | **verified** |
+| Campaign: New Game, Cuba | **verified** |
+| Zombies: Kino der Toten | **verified** |
+| Multiplayer (the second executable, from the menu): split-screen Team Deathmatch on Array | **verified** |
+| Audio | open (AAudio opens and frames are mixed; not listened to) |
+| Xbox LIVE, System Link between two devices, Dead Ops Arcade, other levels | open |
+| `R_VideoSizes` (the scene's own size) | open |

@@ -172,6 +172,47 @@ namespace
     }
 }
 
+#ifdef T_Image_FlushMoveQueue
+// Black Ops (docs/BO1-BRINGUP.md) queues its moves and has one function empty
+// the queue, a draw for each: a ring of 2048 records of 12 bytes, {source,
+// destination, size}, from +16 of T_DATA_ImageMoveQueue, with the index the
+// pool writes next at +24592 and the one the flush reads next at +24596. Each
+// draw exports 64 bytes a vertex to the destination with the stream constant
+// 0x40000000 | its physical address in dwords, as the other titles' one call
+// does. So every record still in the queue is asked for here, before the
+// title's own flush writes its draws, as T_Image_FlushMove asks for one.
+GUEST_HOOK(T_Image_FlushMoveQueue)
+{
+    constexpr uint32_t kQueue = T_DATA_ImageMoveQueue, kRecords = 16, kCount = 2048, kWrite = 24592, kRead = 24596;
+    const uint32_t write = PPC_LOAD_U32(kQueue + kWrite);
+    uint32_t read = PPC_LOAD_U32(kQueue + kRead);
+    const bool consuming = gpu::Consuming();
+    for (uint32_t n = 0; read != write && n < kCount; n++)
+    {
+        const uint32_t record = kQueue + kRecords + (read % kCount) * 12;
+        const uint32_t source = PPC_LOAD_U32(record), destination = PPC_LOAD_U32(record + 4),
+                       size = PPC_LOAD_U32(record + 8);
+        read = (read + 1) % kCount;
+        if (!destination || !source || !size) continue;
+        g_asked.fetch_add(1, std::memory_order_relaxed);
+        g_bytes.fetch_add(size, std::memory_order_relaxed);
+        const uint32_t physical = kernel::ToPhysical(destination);
+        if (consuming && physical && !(physical & 3))
+        {
+            std::lock_guard held(g_pendingLock);
+            Asked(destination, source, size, 0, [](const PendingCopy& copy) { g_pending.push_back(copy); });
+            g_pendingCount.store(uint32_t(g_pending.size()), std::memory_order_relaxed);
+        }
+        else
+        {
+            g_immediate++;
+            Asked(destination, source, size, 0, [](const PendingCopy& copy) { Copy(copy, false); });
+        }
+    }
+    GUEST_ORIG(T_Image_FlushMoveQueue)(ctx, base);
+}
+#endif
+
 #ifdef T_Image_FlushMove
 GUEST_HOOK(T_Image_FlushMove)
 {

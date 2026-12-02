@@ -33,7 +33,7 @@ if [ ! -x XenonRecomp/build/XenonRecomp/XenonRecomp ]; then
     git -C XenonRecomp apply --reverse --check ../patches/xenonrecomp-mw2.patch 2>/dev/null || git -C XenonRecomp apply ../patches/xenonrecomp-mw2.patch
     cmake -S XenonRecomp -B XenonRecomp/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_C_COMPILER=/opt/homebrew/opt/llvm/bin/clang -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ \
-        "-DCMAKE_CXX_FLAGS=-include cstdlib" > /dev/null
+        "-DCMAKE_CXX_FLAGS=-include cstdlib -DXENON_RECOMP_USE_ALIAS" > /dev/null
     cmake --build XenonRecomp/build --target XenonAnalyse XenonRecomp
 fi
 
